@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Haven - Vegetables</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-green-600 text-white p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Grocery Haven</h1>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="index.html" class="hover:underline">Home</a></li>
+                    <li><a href="vegetables.html" class="hover:underline font-bold">Vegetables</a></li>
+                    <li><a href="snacks.html" class="hover:underline">Snacks</a></li>
+                    <li><a href="meat.html" class="hover:underline">Meat</a></li>
+                    <li><a href="beverages.html" class="hover:underline">Beverages</a></li>
+                    <li><a href="bread.html" class="hover:underline">Bread</a></li>
+                    <li><a href="spices.html" class="hover:underline">Spices</a></li>
+                    <li><a href="#cart" class="hover:underline">Cart</a></li>
+                    <li><a href="#contact" class="hover:underline">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Vegetables</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <img src="veges/tomato.jfif" alt="Tomatoes" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold">Fresh Tomatoes</h3>
+                    <p class="text-gray-600">₹40 / kg</p>
+                    <div class="flex items-center mt-4 space-x-2">
+                        <input type="number" min="1" value="1" class="quantity-input w-16 p-2 border rounded">
+                        <button class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" data-name="Fresh Tomatoes" data-price="40">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <img src="veges/spinach.jfif" alt="Spinach" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold">Spinach</h3>
+                    <p class="text-gray-600">₹30 / bunch</p>
+                    <div class="flex items-center mt-4 space-x-2">
+                        <input type="number" min="1" value="1" class="quantity-input w-16 p-2 border rounded">
+                        <button class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" data-name="Spinach" data-price="30">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <img src="veges/patato.jfif" alt="Potatoes" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold">Potatoes</h3>
+                    <p class="text-gray-600">₹25 / kg</p>
+                    <div class="flex items-center mt-4 space-x-2">
+                        <input type="number" min="1" value="1" class="quantity-input w-16 p-2 border rounded">
+                        <button class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" data-name="Potatoes" data-price="25">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <img src="veges/carrots.jfif" alt="Carrots" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold">Carrots</h3>
+                    <p class="text-gray-600">₹50 / kg</p>
+                    <div class="flex items-center mt-4 space-x-2">
+                        <input type="number" min="1" value="1" class="quantity-input w-16 p-2 border rounded">
+                        <button class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" data-name="Carrots" data-price="50">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <img src="veges/onions.jfif" alt="Onions" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold">Onions</h3>
+                    <p class="text-gray-600">₹35 / kg</p>
+                    <div class="flex items-center mt-4 space-x-2">
+                        <input type="number" min="1" value="1" class="quantity-input w-16 p-2 border rounded">
+                        <button class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" data-name="Onions" data-price="35">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <img src="veges/cauliflower.jfif" alt="Cauliflower" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold">Cauliflower</h3>
+                    <p class="text-gray-600">₹60 / unit</p>
+                    <div class="flex items-center mt-4 space-x-2">
+                        <input type="number" min="1" value="1" class="quantity-input w-16 p-2 border rounded">
+                        <button class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" data-name="Cauliflower" data-price="60">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="bg-gray-200 py-16">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Your Cart</h2>
+            <div class="bg-white rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+                <div id="cart-items" class="mb-4"></div>
+                <p id="cart-total" class="text-lg font-semibold mb-4">Total: ₹0</p>
+                <div class="flex space-x-4">
+                    <a href="index.html" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Continue Shopping</a>
+                    <button id="clear-cart" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Contact Us</h2>
+            <p class="text-lg mb-6">Have questions? Reach out to us!</p>
+            <div class="max-w-lg mx-auto">
+                <input type="text" placeholder="Your Name" class="w-full p-3 mb-4 rounded-lg border">
+                <input type="email" placeholder="Your Email" class="w-full p-3 mb-4 rounded-lg border">
+                <textarea placeholder="Your Message" class="w-full p-3 mb-4 rounded-lg border" rows="5"></textarea>
+                <button class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-600 text-white p-4">
+        <div class="container mx-auto text-center">
+            <p>© 2025 Grocery Haven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Script -->
+    <script>
+        // Cart functionality
+        function loadCart() {
+            console.log('Loading cart...');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalP = document.getElementById('cart-total');
+            
+            if (!cartItemsDiv || !cartTotalP) {
+                console.error('Cart elements not found');
+                return;
+            }
+
+            cartItemsDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="text-gray-600">Your cart is currently empty.</p>';
+                cartTotalP.textContent = 'Total: ₹0';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center mb-2';
+                itemDiv.innerHTML = `
+                    <p>${item.name} (x${item.quantity}) @ ₹${item.price} each - ₹${itemTotal}</p>
+                    <button class="remove-item bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700" data-index="${index}">Remove</button>
+                `;
+                cartItemsDiv.appendChild(itemDiv);
+            });
+
+            cartTotalP.textContent = `Total: ₹${total}`;
+
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.removeEventListener('click', handleRemoveItem);
+                button.addEventListener('click', handleRemoveItem);
+            });
+
+            function handleRemoveItem() {
+                const index = this.getAttribute('data-index');
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+            }
+        }
+
+        function setupAddToCart() {
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.removeEventListener('click', handleAddToCart);
+                button.addEventListener('click', handleAddToCart);
+            });
+
+            function handleAddToCart() {
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const quantityInput = this.previousElementSibling;
+                const quantity = parseInt(quantityInput.value);
+
+                console.log(`Adding ${name}, Quantity: ${quantity}, Price: ${price}`);
+
+                if (isNaN(quantity) || quantity <= 0) {
+                    alert('Please enter a valid quantity (1 or more).');
+                    return;
+                }
+
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingItem = cart.find(item => item.name === name);
+
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({ name, price, quantity });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                quantityInput.value = 1;
+                loadCart();
+                alert(`${name} (x${quantity}) added to cart!`);
+            }
+        }
+
+        function setupClearCart() {
+            const clearCartButton = document.getElementById('clear-cart');
+            if (clearCartButton) {
+                clearCartButton.removeEventListener('click', handleClearCart);
+                clearCartButton.addEventListener('click', handleClearCart);
+            }
+
+            function handleClearCart() {
+                localStorage.removeItem('cart');
+                loadCart();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Page loaded, initializing cart');
+            loadCart();
+            setupAddToCart();
+            setupClearCart();
+        });
+    </script>
+</body>
+</html>

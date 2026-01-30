@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Haven - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.2/TweenMax.min.js"></script>
+    <style>
+        /* Import Audiowide font */
+        @import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+        /* Tick mark animation */
+        .tick-container {
+            display: none;
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+        }
+        .tick {
+            width: 100%;
+            height: 100%;
+            stroke: #10B981;
+            stroke-width: 8;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            fill: none;
+        }
+        .tick.active {
+            animation: drawTick 1s ease forwards;
+        }
+        @keyframes drawTick {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        /* Animation overlay */
+        .animation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #22c55e; /* Tailwind bg-green-500 */
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .animation-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* Logo styles */
+        .logo-wrapper {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            text-align: center;
+            white-space: nowrap; /* Prevent text from wrapping */
+        }
+        .word {
+            font-family: 'Audiowide', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            opacity: 0;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+        .mobile-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap; /* Prevent text from wrapping */
+        }
+        .mobile-logo span {
+            font-family: 'Audiowide', sans-serif;
+            font-size: 1.8rem;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Animation Overlay -->
+    <div class="animation-overlay" id="animation-overlay">
+        <div class="logo-wrapper" id="logo-grocery">
+            <span class="word">G</span>
+            <span class="word">r</span>
+            <span class="word">o</span>
+            <span class="word">c</span>
+            <span class="word">e</span>
+            <span class="word">r</span>
+            <span class="word">y</span>
+            <span class="word"> </span>
+            <span class="word">H</span>
+            <span class="word">a</span>
+            <span class="word">v</span>
+            <span class="word">e</span>
+            <span class="word">n</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-green-600 text-white p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Grocery Haven</h1>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="index.html" id="home-link" class="hover:underline font-bold">Home</a></li>
+                    <li><a href="vegetables.html" class="hover:underline">Vegetables</a></li>
+                    <li><a href="snacks.html" class="hover:underline">Snacks</a></li>
+                    <li><a href="meat.html" class="hover:underline">Meat</a></li>
+                    <li><a href="beverages.html" class="hover:underline">Beverages</a></li>
+                    <li><a href="bread.html" class="hover:underline">Bread</a></li>
+                    <li><a href="spices.html" class="hover:underline">Spices</a></li>
+                    <li><a href="#cart" class="hover:underline">Cart</a></li>
+                    <li><a href="#contact" class="hover:underline">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-green-500 text-white py-20">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4">Welcome to Grocery Haven</h2>
+            <p class="text-lg mb-8">Your one-stop shop for fresh groceries and essentials!</p>
+            <a href="#categories" class="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200">Explore Categories</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Shop by Category</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="vegetables.html" class="bg-white rounded-lg shadow-md p-4 text-center hover:shadow-lg transition-shadow">
+                    <img src="index_images/veges.jfif" alt="Vegetables" class="w-full h-40 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="text-xl font-semibold">Vegetables</h3>
+                </a>
+                <a href="snacks.html" class="bg-white rounded-lg shadow-md p-4 text-center hover:shadow-lg transition-shadow">
+                    <img src="index_images/snacks.jfif" alt="Snacks" class="w-full h-40 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="text-xl font-semibold">Snacks</h3>
+                </a>
+                <a href="meat.html" class="bg-white rounded-lg shadow-md p-4 text-center hover:shadow-lg transition-shadow">
+                    <img src="index_images/meat.jfif" alt="Meat" class="w-full h-40 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="text-xl font-semibold">Meat</h3>
+                </a>
+                <a href="beverages.html" class="bg-white rounded-lg shadow-md p-4 text-center hover:shadow-lg transition-shadow">
+                    <img src="index_images/beverages.jfif" alt="Beverages" class="w-full h-40 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="text-xl font-semibold">Beverages</h3>
+                </a>
+                <a href="bread.html" class="bg-white rounded-lg shadow-md p-4 text-center hover:shadow-lg transition-shadow">
+                    <img src="index_images/breads.jfif" alt="Bread" class="w-full h-40 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="text-xl font-semibold">Bread</h3>
+                </a>
+                <a href="spices.html" class="bg-white rounded-lg shadow-md p-4 text-center hover:shadow-lg transition-shadow">
+                    <img src="index_images/spices.jfif" alt="Spices" class="w-full h-40 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="text-xl font-semibold">Spices</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="bg-gray-200 py-16">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Your Cart</h2>
+            <div class="bg-white rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+                <div id="cart-items" class="mb-4"></div>
+                <p id="cart-total" class="text-lg font-semibold mb-4">Total: ₹0</p>
+                <p class="text-gray-600 mb-4">Cart empty? Explore our <a href="#categories" class="text-green-600 hover:underline">categories</a> to start shopping!</p>
+                <div class="flex space-x-4">
+                    <a href="index.html" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Continue Shopping</a>
+                    <button id="clear-cart" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700">Clear Cart</button>
+                    <button id="place-order" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>Place Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Summary Modal -->
+    <div id="order-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 max-w-lg w-full">
+            <h3 class="text-2xl font-bold mb-4">Order Summary</h3>
+            <div id="order-summary" class="mb-4"></div>
+            <p id="order-total" class="text-lg font-semibold mb-4"></p>
+            <div class="tick-container" id="tick-animation">
+                <svg viewBox="0 0 100 100">
+                    <path class="tick" d="M20,50 L40,70 L80,30" />
+                </svg>
+            </div>
+            <div class="flex space-x-4">
+                <button id="confirm-order" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Confirm Order</button>
+                <button id="cancel-order" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Contact Us</h2>
+            <p class="text-lg mb-6">Have questions? Reach out to us!</p>
+            <div class="max-w-lg mx-auto">
+                <input type="text" placeholder="Your Name" class="w-full p-3 mb-4 rounded-lg border">
+                <input type="email" placeholder="Your Email" class="w-full p-3 mb-4 rounded-lg border">
+                <textarea placeholder="Your Message" class="w-full p-3 mb-4 rounded-lg border" rows="5"></textarea>
+                <button class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-600 text-white p-4">
+        <div class="container mx-auto text-center">
+            <p>© 2025 Grocery Haven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart and Logo Animation Script -->
+    <script>
+        /*global $:false, TweenMax, TimelineMax, Power2, Cubic, Elastic*/
+        function logoGroceryHaven() {
+            var self = this;
+            self.overlay = $('#animation-overlay');
+            self.wrapperLogo = $('.logo-wrapper');
+            self.wordLogo = $('.word');
+            self.isDevice = (/android|webos|iphone|ipad|ipod|blackberry/i.test(navigator.userAgent.toLowerCase()));
+            self.mobileLogo = '<div class="mobile-logo"><span>Grocery Haven</span></div>';
+            self.timer = 0.9;
+
+            self.init = function() {
+                if (!self.isDevice) {
+                    self.setObj();
+                    self.animation();
+                } else {
+                    self.wrapperLogo.empty().append(self.mobileLogo);
+                    setTimeout(function() {
+                        self.overlay.addClass('hidden');
+                    }, 1000);
+                }
+            };
+
+            self.setObj = function() {
+                TweenMax.set(self.wordLogo, {autoAlpha: 0, scale: 0.8, x: -20, transformOrigin: "left center"});
+                TweenMax.set(self.overlay, {autoAlpha: 1});
+            };
+
+            self.animation = function() {
+                TweenMax.ticker.fps(60);
+
+                function textAnimation() {
+                    var tl = new TimelineMax();
+                    tl.staggerFromTo(self.wordLogo, 1.5, {
+                        autoAlpha: 0,
+                        scale: 0.8,
+                        x: -20,
+                        ease: Elastic.easeOut.config(1, 0.3)
+                    }, {
+                        autoAlpha: 1,
+                        scale: 1,
+                        x: 0,
+                        ease: Elastic.easeOut.config(1, 0.5)
+                    }, 0.05);
+                    return tl;
+                }
+
+                function fadeOverlay() {
+                    var tl = new TimelineMax();
+                    tl.to(self.overlay, 0.5, {
+                        autoAlpha: 0,
+                        onComplete: function() {
+                            self.overlay.addClass('hidden');
+                        }
+                    });
+                    return tl;
+                }
+
+                var master = new TimelineMax();
+                master.add(textAnimation(), "scene1")
+                      .add(fadeOverlay(), "scene2");
+                master.timeScale(self.timer);
+            };
+        }
+
+        // Cart functionality
+        function loadCart() {
+            console.log('Loading cart...');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalP = document.getElementById('cart-total');
+            const placeOrderButton = document.getElementById('place-order');
+            
+            if (!cartItemsDiv || !cartTotalP || !placeOrderButton) {
+                console.error('Cart elements not found');
+                return;
+            }
+
+            cartItemsDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="text-gray-600">Your cart is currently empty.</p>';
+                cartTotalP.textContent = 'Total: ₹0';
+                placeOrderButton.disabled = true;
+                return;
+            }
+
+            placeOrderButton.disabled = false;
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center mb-2';
+                itemDiv.innerHTML = `
+                    <p>${item.name} (x${item.quantity}) @ ₹${item.price} each - ₹${itemTotal}</p>
+                    <button class="remove-item bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700" data-index="${index}">Remove</button>
+                `;
+                cartItemsDiv.appendChild(itemDiv);
+            });
+
+            cartTotalP.textContent = `Total: ₹${total}`;
+
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.removeEventListener('click', handleRemoveItem);
+                button.addEventListener('click', handleRemoveItem);
+            });
+
+            function handleRemoveItem() {
+                const index = this.getAttribute('data-index');
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+            }
+        }
+
+        function setupAddToCart() {
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.removeEventListener('click', handleAddToCart);
+                button.addEventListener('click', handleAddToCart);
+            });
+
+            function handleAddToCart() {
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const quantityInput = this.previousElementSibling;
+                const quantity = parseInt(quantityInput.value);
+
+                console.log(`Adding ${name}, Quantity: ${quantity}, Price: ${price}`);
+
+                if (isNaN(quantity) || quantity <= 0) {
+                    alert('Please enter a valid quantity (1 or more).');
+                    return;
+                }
+
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingItem = cart.find(item => item.name === name);
+
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({ name, price, quantity });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                quantityInput.value = 1;
+                loadCart();
+                alert(`${name} (x${quantity}) added to cart!`);
+            }
+        }
+
+        function setupClearCart() {
+            const clearCartButton = document.getElementById('clear-cart');
+            if (clearCartButton) {
+                clearCartButton.removeEventListener('click', handleClearCart);
+                clearCartButton.addEventListener('click', handleClearCart);
+            }
+
+            function handleClearCart() {
+                localStorage.removeItem('cart');
+                loadCart();
+            }
+        }
+
+        function setupPlaceOrder() {
+            const placeOrderButton = document.getElementById('place-order');
+            const orderModal = document.getElementById('order-modal');
+            const orderSummary = document.getElementById('order-summary');
+            const orderTotal = document.getElementById('order-total');
+            const confirmOrderButton = document.getElementById('confirm-order');
+            const cancelOrderButton = document.getElementById('cancel-order');
+            const tickAnimation = document.getElementById('tick-animation');
+
+            if (!placeOrderButton || !orderModal || !orderSummary || !orderTotal || !confirmOrderButton || !cancelOrderButton) {
+                console.error('Order elements not found');
+                return;
+            }
+
+            placeOrderButton.addEventListener('click', () => {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                if (cart.length === 0) return;
+
+                orderSummary.innerHTML = '';
+                let total = 0;
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'flex justify-between mb-2';
+                    itemDiv.innerHTML = `
+                        <p>${item.name} (x${item.quantity})</p>
+                        <p>₹${itemTotal}</p>
+                    `;
+                    orderSummary.appendChild(itemDiv);
+                });
+
+                orderTotal.textContent = `Total: ₹${total}`;
+                orderModal.classList.remove('hidden');
+                tickAnimation.style.display = 'none';
+            });
+
+            confirmOrderButton.addEventListener('click', () => {
+                tickAnimation.style.display = 'block';
+                const tick = tickAnimation.querySelector('.tick');
+                tick.classList.add('active');
+
+                setTimeout(() => {
+                    localStorage.removeItem('cart');
+                    loadCart();
+                    orderModal.classList.add('hidden');
+                    tick.classList.remove('active');
+                    tickAnimation.style.display = 'none';
+                    alert('Order placed successfully!');
+                }, 1500);
+            });
+
+            cancelOrderButton.addEventListener('click', () => {
+                orderModal.classList.add('hidden');
+                tickAnimation.style.display = 'none';
+            });
+        }
+
+        $(window).load(function() {
+            console.log('Page loaded, initializing cart and logo animation');
+            var runLogo = new logoGroceryHaven();
+            runLogo.init();
+            loadCart();
+            setupAddToCart();
+            setupClearCart();
+            setupPlaceOrder();
+
+            $('#home-link').on('click', function(e) {
+                e.preventDefault();
+                $('#animation-overlay').removeClass('hidden');
+                TweenMax.set('#animation-overlay', {autoAlpha: 1});
+                runLogo = new logoGroceryHaven();
+                runLogo.init();
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2500);
+            });
+        });
+    </script>
+</body>
+</html>
